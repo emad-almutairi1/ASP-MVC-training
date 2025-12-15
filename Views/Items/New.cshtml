@@ -1,0 +1,60 @@
+﻿@model Item
+@{
+    ViewData["Title"] = "New";
+}
+
+<h1>New</h1>
+               
+
+
+<form asp-action="New" method="post" enctype="multipart/form-data">
+    <div class="mb-3">
+        <label asp-for="Name" class="form-label">Product Name</label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Price" class="form-label">Price</label>
+        <input asp-for="Price" class="form-control" />
+        <span asp-validation-for="Price" class="text-danger"></span>
+    </div>
+
+
+    <div>
+        <label for="CategoryId"> </label>
+       
+        <select asp-for="CategoryId" class="form-control" asp-items="@ViewBag.CategoryList"></select>
+
+
+        </select>
+
+        <div>
+            <input type="file" asp-for="clientFile" onchange="loadFile(event)" />
+            <img id="myImg" height="200" />
+        </div>
+
+        <span asp-validation-for="CategoryId" class="text-danger"></span>
+
+    </div>
+    <br/>
+    <hr/>
+
+
+    <button type="submit" class="btn btn-primary">Add Product</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>
+
+@section Scripts{
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        var loadFile = function(event) {
+            var reader = new FileReader();
+            reader.onload = function () {
+                var myImg = document.getElementById('myImg');
+                myImg.src = reader.result;
+            }
+            reader.readAsDataURL(event.target.files[0]);
+        }
+    </script>
+}

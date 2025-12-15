@@ -1,0 +1,25 @@
+﻿
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/js/toastr.min.js"></script>
+
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show">
+        @TempData["Message"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        <script type="text/javascript">
+            toastr.success('@TempData["Message"]','Success');
+        </script>
+    </div>
+}
+@if (TempData["errorMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show">
+        @TempData["Message"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        <script type="text/javascript">
+            toastr.success('@TempData["errorMessage"]','Error');
+        </script>
+    </div>
+}
